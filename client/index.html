@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Card Room · multiplayer card games</title>
-<meta name="theme-color" content="#0b1220">
-<meta name="description" content="Play Bluff, Speed, Crazy Eights, UNO, War, and Blackjack with friends in real time.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>">
+<title>Playhub · multiplayer games hub</title>
+<meta name="theme-color" content="#070c16">
+<meta name="description" content="Playhub — real-time multiplayer Casino, Card games and Board games with friends. Texas Hold'em, Business, Bluff, Speed, Crazy Eights, UNO, War and Blackjack.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Cinzel:wght@700&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 <body>
 <canvas id="confetti-canvas"></canvas>
 <div id="fx-layer" class="fx-layer"></div>
-<div id="conn" class="conn"></div>
+<div id="conn" class="conn" role="alert"></div>
 <header id="hdr"></header>
 <div id="layout">
   <main id="app"></main>
@@ -25,12 +25,13 @@
     <div id="hostctl"></div>
     <div class="chat">
       <div id="clog" aria-live="polite"></div>
-      <form id="cform"><input id="cin" maxlength="200" placeholder="Say something…" autocomplete="off"><button class="btn sm">Send</button></form>
+      <form id="cform"><input id="cin" maxlength="200" placeholder="Say something…" autocomplete="off"><button class="btn sm" id="csend">Send</button></form>
     </div>
   </aside>
 </div>
 <button id="fab" aria-label="Open chat">💬<i id="badge" hidden></i></button>
 <div id="toast" role="status"></div>
+<div id="modal-root"></div>
 <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>

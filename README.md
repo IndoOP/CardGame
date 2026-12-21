@@ -1,55 +1,89 @@
-# 🃏 Card Room
+# 🎮 Playhub
 
-Real-time multiplayer card games (War, Blackjack Duel, Speed, Bluff, Crazy Eights, UNO) built with Socket.IO.
+Real-time multiplayer games hub — **Casino**, **Card games** and **Board games** — built with Node, Express, Socket.IO, and zero-build static HTML/CSS/JS.
 
-- `server/` – Node + Express + Socket.IO. Server-authoritative: hands stay private, every move is validated, players can reconnect.
-- `client/` – static site, no build step. Deploy on Vercel.
+- `server/` – Server-authoritative Node + Express + Socket.IO backend with modular games, bots, turn timers, spectators, and persistence.
+- `client/` – Static site with no build step. Deploy directly on Vercel.
+
+---
 
 ## Games
-- **⚔️ War (2 players):** Classic card battle duel! Flip your cards simultaneously; high card wins the trick. Tied ranks declare **WAR!** with face-down spoils cards and a deciding showdown!
-- **🃏 Blackjack Duel (2 players):** Head-to-head 21 showdown. Hit or stand to outplay your opponent in a best-of-5 rounds casino duel.
-- **⚡ Speed (2 players):** Real-time card slinging. Play cards one rank above or below center piles with lightning reflexes.
-- **🎭 Bluff (2–6 players):** Shed your hand. Lie about what you play, call out bluffs, or pass if you dare.
-- **🎱 Crazy Eights (2–6 players):** Match suit or rank. Eights are wild. Clear your hand first to win.
-- **🌈 UNO (2–6 players):** Classic rules, multi-card plays, Wild challenges, and 500-point match scoring.
 
-## UI Dynamics & Game Feel
-- **Visuals:** Casino green velvet felt table with rim lighting, depth shadows, natural card hand fanning, and 3D hover elevations.
-- **Card Motion & Dynamics:** Physical card throw animations flying smoothly from hand to table, table impact bounce, and dynamic legal play glows.
-- **Sound Effects Engine:** High-performance synthesized Web Audio effects (card snaps, draws, poker chip clicks, turn chimes, victory fanfare, timer ticks) with an in-header mute toggle.
-- **Celebration:** Physics-based confetti burst on victory.
-- **Real-Time Reactions:** Quick emoji reaction bar (👏, 🔥, 😮, 😂, 🃏, 💀, 💥, ⚔️) that float across the table in real-time.
-- **Haptic Feedback:** Vibration alerts for turn changes and high-stakes plays on supported devices.
+### 🎰 Casino
+- **♠️ Texas Hold'em (2–6 players):** No-limit tournament with 1000 starting chips (configurable), rising blinds, dealer button rotation, heads-up rules, all-ins, side pots, split pots (odd chip left of button), showdown reveal, board run-out, bots, and `onLeave` folding.
+- **🃏 Blackjack Duel (2 players):** Head-to-head 21 showdown. Hit or stand in a best-of-5 rounds duel.
 
-## Features
-- **Invite links:** `https://your-site/?room=ABCD`, with a Copy/Share button (native share sheet on phones).
-- **Turn timer:** The host picks 20–90 s. After a timeout the server plays for you. Disconnected players get a grace period, then autoplay.
-- **Host powers:** Kick/ban players, hand over host, lock the room, change the timer, end game.
-- **Chat & Reactions:** Rate-limited room chat and floating emoji reactions.
-- **Spam protection:** per-socket token-bucket rate limits, payload size cap, per-IP connection cap, validated inputs, and handler try/catch so a bad packet can't crash the process. The client also blocks double-taps.
-- **UNO (classic rules):** 108-card deck, flip edge cases, multi-card plays of the same number/symbol in one turn (the last card sets the colour), Wild +4 challenge, UNO call + catch window, round scoring and a 500-point match. No +2/+4 stacking (classic).
+### 🃏 Card games
+- **🌈 UNO (2–6 players):** Classic rules, multi-card plays, Wild +4 challenge, UNO call + catch window, 500-point match scoring.
+- **🎭 Bluff (2–6 players):** Shed your cards, lie about what you play, call out bluffs, or pass.
+- **🎱 Crazy Eights (2–6 players):** Match suit or rank. Eights are wild.
+- **⚡ Speed (2 players):** Real-time card slinging one rank above or below center piles.
+- **⚔️ War (2 players):** Classic card battle duel with high-stakes WAR ties.
 
-## Run locally
+### 🎲 Board games
+- **🏙️ Bharat Vyapar / Business (2–6 players):** Original India-themed 40-square property trading game (₹ currency, Indian cities, railways, utilities, Kismat & Samaj card decks). Full rules: doubles/3rd-double-to-jail, buy or open auction, full-set double rent, houses/hotels with even-building and finite bank supply (32 houses, 12 hotels), mortgage/unmortgage (10% interest), jail exits, player-to-player trades (offer/counter/accept/reject), creditor & bank bankruptcy, bots, and optional time limit.
+
+---
+
+## Platform Features
+- **Single Brand Config:** Edit `window.BRAND` (`name`, `emoji`, `tagline`) in `client/config.js` to rebrand the entire site.
+- **Category Lobby & Registry:** Server exports a single game registry (`server/games/index.js`) with categories, options, bot support, and flags.
+- **Spectators:** Late joiners during an active game watch public state only (private hands are never sent) and can chat.
+- **`onLeave` Hook:** Games like Poker and Business continue smoothly when a player leaves or is kicked mid-game.
+- **Play Again:** Host button restarts the same game with the same seated players.
+- **Host Controls & Game Options:** Kick/ban, transfer host, lock room, turn timer (20–90 s), end game, add/remove bots, and per-game options (Poker starting chips & blind speed; Business starting cash & time limit).
+- **Persistence:** Snapshots rooms after every state change to **Upstash Redis REST** (if env vars are set) or an **atomic JSON file** (`PERSIST_FILE`, default `server/data/rooms.json`), with graceful in-memory fallback.
+- **Chat, Reactions & QoL:** Rate-limited chat with mute (client-side) and report (logged to server console), floating emoji reactions, Web Audio SFX + mute toggle, confetti, reconnect "Back online!" banner, and background-tab title flash when it's your turn.
+
+---
+
+## Run Locally
+
 ```bash
-cd server && npm install && npm start      # http://localhost:3001
-cd client && npx serve .                   # or: python3 -m http.server 3000
+cd server
+npm install
+npm start          # http://localhost:3001
 ```
-Open the client in two browser windows, create a room in one and join with the code or invite link in the other.
+
+In a second terminal:
+```bash
+cd client
+npx serve .        # or: python3 -m http.server 3000
+```
+
+## Run Tests
+```bash
+cd server
+npm test           # runs sim.js, integration.js, and client-smoke.js
+```
+
+---
 
 ## Deploy
-Vercel serverless functions can't hold WebSocket connections, so the app is split:
 
-1. **Server → Render / Railway / Fly.io** (needs a long-running Node process)
-   - Render: New Web Service → root directory `server`, build `npm install`, start `npm start`.
-   - Environment variable: `CLIENT_ORIGIN=https://your-app.vercel.app` (comma-separate multiple origins).
-2. **Client → Vercel**
-   - Import the repo, set **Root Directory** to `client`, framework preset "Other". No build command.
-   - Edit `client/config.js` and replace `https://YOUR-SERVER.onrender.com` with your server URL.
+### 1. Server → Render / Railway / Fly.io
+- Root directory: `server`
+- Build command: `npm install`
+- Start command: `npm start`
+- Environment variables:
+  - `PORT` (set automatically by Render)
+  - `CLIENT_ORIGIN` — comma-separated allowed client URLs, e.g. `https://your-app.vercel.app`
+  - **Persistence (optional, recommended for Render free tier):**
+    - `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` — enables serverless Redis persistence across restarts/sleeps.
+    - `PERSIST_REDIS_KEY` — optional Redis key (default `playhub:rooms:v1`).
+    - `PERSIST_FILE` — optional local JSON snapshot path (default `server/data/rooms.json`).
 
-Free Render instances sleep when idle, so the first connection can take ~30–60 s.
+### 2. Client → Vercel
+- Root directory: `client`
+- Framework preset: `Other` (no build command)
+- Update `window.SERVER_URL` in `client/config.js` to point at your deployed server URL.
 
-## Adding a game
-Add an object to `server/games.js` with `min`, `max`, `init(room)`, `act(room,id,action)` (return `null` if invalid, else a message string) and `view(room,id)`. For turn timers also add `waiting(room)` (id the game waits on) and `auto(room,id)` (an action to play for an idle player). Export it, then add a render function and a lobby card in `client/app.js`.
+---
 
-## Notes
-State lives in server memory; restarting the server ends all rooms. Run a single server instance (or add the Socket.IO Redis adapter to scale out). Leaving or being kicked mid-game ends the game for everyone.
+## How to Add a Game
+1. Create `server/games/<id>.js` exporting `{ min, max, init(room, opts), act(room, id, action), view(room, id) }` plus optional `waiting(room)`, `auto(room, id)`, `turnMs(room)`, `between(room)`, `nextRound(room)`, `onLeave(room, player)`, `botAction(room, id)`, `disconnectForfeit`, and `options`.
+2. Register it in `server/games/index.js` (`REGISTRY`).
+3. Add a view function and entry to `GAME_VIEWS` in `client/app.js`.
+
+## How to Re-Theme Business (Bharat Vyapar)
+All board data lives in a single file: `server/games/business-data.js`. Edit city names, colours, prices, rents, currency symbol, railway/utility names, token icons/colors, and `CHANCE_CARDS` / `CHEST_CARDS` decks there — the server sends the board definition directly to clients with zero duplication.
